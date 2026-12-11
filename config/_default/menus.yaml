@@ -1,0 +1,10 @@
+main:
+  - name: About
+    url: /#about
+    weight: 11
+  - name: Publications
+    url: /#publications
+    weight: 12
+  - name: Book Club
+    url: https://suchethas.github.io/jsbookclub/
+    weight: 13

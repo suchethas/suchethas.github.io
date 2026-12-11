@@ -1,0 +1,38 @@
+{{/* Custom block: full-length photo with soft edges + name + About me text */}}
+{{ $page := .wcPage }}
+{{ $c := .wcBlock.content | default dict }}
+{{ $text := "" }}{{ with $c.text }}{{ $text = . | emojify | $page.RenderString | safeHTML }}{{ end }}
+{{ $img := resources.Get ($c.image | default "media/suchetha-full.jpg") }}
+<style>
+  .ah-wrap{max-width:1180px;margin:0 auto;padding:3.5rem 1.5rem 2rem;display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:4rem;align-items:start}
+  .ah-photo{position:sticky;top:6rem;isolation:isolate}
+  .ah-photo::before{content:"";position:absolute;inset:-12% -18%;z-index:-1;border-radius:50%;
+    background:radial-gradient(closest-side, rgba(230,170,120,.38), rgba(230,170,120,0));filter:blur(10px)}
+  .ah-photo img{width:100%;height:auto;display:block;border-radius:2.5rem;
+    -webkit-mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 88%,transparent);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 88%,transparent);
+    mask-composite:intersect}
+  .ah-name{font-size:clamp(2.2rem,4vw,3.3rem);line-height:1.1;font-weight:700;margin:0}
+  .ah-role{margin:.6rem 0 1.2rem;font-size:1.15rem;opacity:.75}
+  .ah-links{display:flex;gap:.6rem;margin-bottom:2.2rem;flex-wrap:wrap}
+  .ah-links a{display:inline-flex;align-items:center;gap:.45rem;padding:.45rem 1rem;border-radius:999px;font-size:.95rem;text-decoration:none;border:1px solid rgba(120,90,60,.25);background:rgba(255,255,255,.55)}
+  .ah-links a:hover{background:rgba(255,255,255,.9)}
+  .dark .ah-links a{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15)}
+  .ah-h{font-size:1.9rem;font-weight:700;margin:0 0 1rem}
+  @media (max-width:820px){.ah-wrap{grid-template-columns:1fr;gap:2rem}.ah-photo{position:static;max-width:340px;margin:0 auto}}
+</style>
+<div class="ah-wrap">
+  <div class="ah-photo">
+    {{ with $img }}{{ $r := .Resize "840x webp q85" }}<img src="{{ $r.RelPermalink }}" width="{{ $r.Width }}" height="{{ $r.Height }}" alt="{{ $c.name }}">{{ end }}
+  </div>
+  <div>
+    <h1 class="ah-name text-gray-900 dark:text-white">{{ $c.name }}</h1>
+    <p class="ah-role text-gray-800 dark:text-gray-200">{{ $c.role | $page.RenderString }}</p>
+    <div class="ah-links">
+      {{ range $c.links }}<a href="{{ .url }}" target="_blank" rel="noopener" class="text-gray-800 dark:text-gray-100">{{ with .icon }}{{ partial "functions/get_icon" (dict "name" . "attributes" "class=\"w-5 h-5\"") }}{{ end }}{{ .label }}</a>{{ end }}
+    </div>
+    <h2 class="ah-h text-gray-900 dark:text-white">{{ $c.title | emojify }}</h2>
+    <div class="prose prose-slate lg:prose-xl dark:prose-invert max-w-none">{{ $text }}</div>
+  </div>
+</div>

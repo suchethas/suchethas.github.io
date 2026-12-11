@@ -1,0 +1,28 @@
+schema: hugoblox/author/v1
+slug: me
+is_owner: true
+name:
+  display: Suchetha Siddagangappa
+  given: Suchetha
+  family: Siddagangappa
+role: AI Engineer
+bio: |
+  I build and evaluate AI agents for complex financial workflows at Obin AI.
+  Previously a founding member of the JPMorganChase AI Research team in New York.
+
+affiliations:
+  - name: Obin AI
+    url: https://www.obin.ai/
+
+links:
+  - icon: academicons/google-scholar
+    url: https://scholar.google.com/citations?user=FCj-efAAAAAJ&hl=en
+    label: Google Scholar
+
+interests:
+  - AI Agents
+  - Hybrid Reasoning
+  - Document Understanding
+  - Natural Language Processing
+  - Adversarial Robustness
+
