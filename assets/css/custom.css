@@ -1,0 +1,9 @@
+/* Slightly smaller type across the page */
+.prose{font-size:1.05rem !important;line-height:1.75 !important}
+.prose p{margin-top:.9em !important;margin-bottom:.9em !important}
+.ah-name{font-size:clamp(1.9rem,3.2vw,2.5rem) !important}
+.ah-role{font-size:1.02rem !important}
+.ah-h{font-size:1.5rem !important}
+.ah-links a{font-size:.88rem !important}
+section .text-3xl{font-size:1.6rem !important;line-height:2rem !important}
+.nav-link{font-size:.95rem !important}
